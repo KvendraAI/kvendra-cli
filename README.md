@@ -7,7 +7,17 @@
 
 **The harness for advanced engineering.**
 
-Developer CLI for Kvendra. Manage workspaces, knowledge bases, skills, and pipelines from the terminal.
+Local capability broker and credential vault for coding agents. Your agent runs git, GitHub, npm, PyPI, AWS, HTTP and shell operations through it, under a signed allowlist, and gets the result, not the token.
+
+| Capability | What it gives you |
+|---|---|
+| **Capability broker** | 7 primitives (git, GitHub, npm, PyPI, AWS, HTTP, shell) plus a marked escape hatch, served to your agent as an MCP server over stdio. |
+| **Signed allowlists** | Each credential profile has an allowlist signed with an HMAC sub-key. An operation outside it is refused (fail-closed). |
+| **Credential vault** | Argon2id + AES-256-GCM on your machine. The agent gets the operation's result, not the token. |
+| **Consent for destructive ops** | Writes, pushes and destroys in the catalog ask first, with an OS dialog on macOS. |
+| **Audit log** | HMAC-chained, with verification. |
+| **Local variables** | `{{lvr:key}}` values that differ per machine, resolved by the broker. |
+| **Recovery** | A 12-word phrase recovers a forgotten master password (vaults created with 0.9.0 or later). |
 
 Built in Rust. Open source under Apache-2.0. Repository: [`KvendraAI/kvendra-cli`](https://github.com/KvendraAI/kvendra-cli).
 
@@ -38,8 +48,8 @@ package operations through it, with your credentials kept in a local vault.
 ## What's in the box
 
 - `kvendra` command-line tool for workspace, KB, skills, and pipeline operations.
-- MCP capability broker (server stdio) for Claude Code, Cursor, Cline, Continue, and other MCP clients.
-- Zero-knowledge credential vault (Argon2id + AES-256-GCM, client-side).
+- MCP capability broker (stdio server) for Claude Code and other MCP clients.
+- Local credential vault (Argon2id + AES-256-GCM, client-side): your agent gets the result of an operation, not the token.
 - OAuth device flow plus API token authentication.
 - Local-first operations with sync to the platform.
 
@@ -69,7 +79,7 @@ Works on **macOS, Linux, and Windows** (msvc). All structural security
 features work cross-platform:
 
 - Capability-based MCP broker (7 primitives + escape hatch)
-- Zero-knowledge vault (Argon2id + AES-256-GCM)
+- Local credential vault (Argon2id + AES-256-GCM)
 - Allowlist YAML signed with HMAC sub-key (`kvendra/allowlist-hmac/v1`)
 - Audit log HMAC-chained with verification (`kvendra/audit-hmac/v1`)
 - Transport separation (CLI=TTY, MCP=approval)
@@ -92,7 +102,7 @@ the [latest release](https://github.com/KvendraAI/kvendra-cli/releases/latest):
 ### What's included (0.9.1)
 
 - ✓ Capability-based MCP broker (7 primitives + escape hatch)
-- ✓ Zero-knowledge vault (Argon2id + AES-256-GCM)
+- ✓ Local credential vault (Argon2id + AES-256-GCM)
 - ✓ Allowlist YAML signed with HMAC sub-key, enforced **fail-closed**
 - ✓ Audit log HMAC-chained with verification
 - ✓ Transport separation (CLI=TTY, MCP=approval)
